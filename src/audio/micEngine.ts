@@ -16,6 +16,12 @@ export interface MicStartResult {
   message?: string;
 }
 
+export interface RecordedTake {
+  blob: Blob;
+  mimeType: string;
+  durationMs: number;
+}
+
 const MIN_RMS = 0.015;
 const MIN_CLARITY = 0.86;
 const SMOOTH_WINDOW = 5;
@@ -35,9 +41,71 @@ export class MicEngine {
   private recentHz: number[] = [];
   private active = false;
   private onSample?: (sample: MicSample | null) => void;
+  private recorder: MediaRecorder | null = null;
+  private chunks: Blob[] = [];
+  private recordStartMs = 0;
 
   isActive(): boolean {
     return this.active;
+  }
+
+  isRecording(): boolean {
+    return this.recorder !== null && this.recorder.state === 'recording';
+  }
+
+  startRecording(): boolean {
+    if (!this.active || !this.stream || typeof MediaRecorder === 'undefined') return false;
+    if (this.recorder && this.recorder.state === 'recording') return true;
+
+    const candidates = [
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/mp4',
+      'audio/ogg;codecs=opus',
+    ];
+    const mimeType = candidates.find((t) => MediaRecorder.isTypeSupported(t));
+    try {
+      const rec = mimeType
+        ? new MediaRecorder(this.stream, { mimeType })
+        : new MediaRecorder(this.stream);
+      this.chunks = [];
+      this.recordStartMs = performance.now();
+      rec.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) this.chunks.push(e.data);
+      };
+      rec.start(250);
+      this.recorder = rec;
+      return true;
+    } catch {
+      this.recorder = null;
+      this.chunks = [];
+      return false;
+    }
+  }
+
+  stopRecording(): Promise<RecordedTake | null> {
+    const rec = this.recorder;
+    if (!rec || rec.state === 'inactive') {
+      this.recorder = null;
+      return Promise.resolve(null);
+    }
+    const durationMs = Math.max(0, Math.round(performance.now() - this.recordStartMs));
+    return new Promise((resolve) => {
+      rec.onstop = () => {
+        const mimeType = rec.mimeType || this.chunks[0]?.type || 'audio/webm';
+        const blob = new Blob(this.chunks, { type: mimeType });
+        this.chunks = [];
+        this.recorder = null;
+        resolve(blob.size > 0 ? { blob, mimeType, durationMs } : null);
+      };
+      try {
+        rec.stop();
+      } catch {
+        this.recorder = null;
+        this.chunks = [];
+        resolve(null);
+      }
+    });
   }
 
   async start(onSample: (sample: MicSample | null) => void): Promise<MicStartResult> {
@@ -149,6 +217,16 @@ export class MicEngine {
 
   stop(): void {
     this.active = false;
+    if (this.recorder && this.recorder.state !== 'inactive') {
+      try {
+        this.recorder.onstop = null;
+        this.recorder.stop();
+      } catch {
+        // Ignore stopped recorder.
+      }
+    }
+    this.recorder = null;
+    this.chunks = [];
     if (this.rafId !== null) {
       window.cancelAnimationFrame(this.rafId);
       this.rafId = null;
