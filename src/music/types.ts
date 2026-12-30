@@ -24,6 +24,7 @@ export interface SwaraMeta {
   devanagari: string;
   color: string;
   colorDark: string;
+  textColor: string;
   degreeIndex: number;
 }
 

@@ -24,10 +24,11 @@ export function renderRainCanvas(
   if (width <= 0 || height <= 0) return;
 
   ctx.clearRect(0, 0, width, height);
+  // Warm white-to-soft-apricot vertical canvas backdrop.
   const bg = ctx.createLinearGradient(0, 0, 0, height);
-  bg.addColorStop(0, '#0a0e15');
-  bg.addColorStop(0.8, '#0f1622');
-  bg.addColorStop(1, '#141d2b');
+  bg.addColorStop(0, '#ffffff');
+  bg.addColorStop(0.75, '#fff7ef');
+  bg.addColorStop(1, '#ffedd9');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
@@ -40,7 +41,7 @@ export function renderRainCanvas(
   const maxBeat = beat + hitLineY / beatPx + 1.5;
 
   if (lanes.length === 0) {
-    ctx.fillStyle = '#9aa4b2';
+    ctx.fillStyle = '#84654f';
     ctx.font = '500 15px Inter, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -55,10 +56,10 @@ export function renderRainCanvas(
   for (let i = 0; i < lanes.length; i++) {
     const lx = sidePad + i * laneW;
     if (i % 2 === 1) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.018)';
+      ctx.fillStyle = 'rgba(234, 88, 12, 0.04)';
       ctx.fillRect(lx, 0, laneW, height);
     }
-    ctx.strokeStyle = 'rgba(154, 164, 178, 0.1)';
+    ctx.strokeStyle = 'rgba(194, 65, 12, 0.14)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(lx, 0);
@@ -75,7 +76,7 @@ export function renderRainCanvas(
     const top = Math.max(0, hitLineY - (loopBounds.endBeat - beat) * beatPx);
     const bot = Math.min(height, hitLineY - (loopBounds.startBeat - beat) * beatPx);
     if (bot > top) {
-      ctx.fillStyle = 'rgba(230, 184, 106, 0.06)';
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.10)';
       ctx.fillRect(sidePad, top, laneAreaW, bot - top);
     }
   }
@@ -83,21 +84,21 @@ export function renderRainCanvas(
   for (const bar of timeline.parsed.barRanges) {
     if (bar.startBeat >= minBeat && bar.startBeat <= maxBeat) {
       const y = hitLineY - (bar.startBeat - beat) * beatPx;
-      ctx.strokeStyle = 'rgba(230, 184, 106, 0.24)';
+      ctx.strokeStyle = 'rgba(194, 65, 12, 0.34)';
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.moveTo(sidePad, y);
       ctx.lineTo(sidePad + laneAreaW, y);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(230, 184, 106, 0.55)';
-      ctx.font = '600 10px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#c2410c';
+      ctx.font = '700 10px Inter, system-ui, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(`Bar ${bar.barIndex + 1}`, sidePad + 4, y - 5);
     }
     for (let b = Math.ceil(bar.startBeat) + 1; b < bar.endBeat; b++) {
       if (b < minBeat || b > maxBeat) continue;
       const y = hitLineY - (b - beat) * beatPx;
-      ctx.strokeStyle = 'rgba(154, 164, 178, 0.07)';
+      ctx.strokeStyle = 'rgba(194, 65, 12, 0.10)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(sidePad, y);
@@ -129,7 +130,7 @@ export function renderRainCanvas(
     ctx.save();
     roundRect(ctx, lx, tileTop, tileW, tileH, Math.min(8, tileW * 0.22));
     ctx.fillStyle = meta.color;
-    ctx.globalAlpha = note.startBeat + note.durationBeats < beat ? 0.42 : isActive ? 1.0 : 0.9;
+    ctx.globalAlpha = note.startBeat + note.durationBeats < beat ? 0.36 : isActive ? 1.0 : 0.94;
     ctx.fill();
 
     const pat = patternCache.getPattern(ctx, meta.quality, meta.color);
@@ -139,20 +140,20 @@ export function renderRainCanvas(
     }
 
     if (isActive) {
-      ctx.shadowColor = meta.color;
-      ctx.shadowBlur = 16;
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
+      ctx.shadowColor = 'rgba(234, 88, 12, 0.55)';
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = '#7c2d12';
+      ctx.lineWidth = 2.2;
       ctx.stroke();
       ctx.shadowBlur = 0;
     } else if (note.isOutOfRange) {
-      ctx.strokeStyle = '#ff6b6b';
+      ctx.strokeStyle = '#be123c';
       ctx.setLineDash([4, 3]);
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.setLineDash([]);
     } else if (meta.quality === 'komal') {
-      ctx.strokeStyle = 'rgba(12, 16, 23, 0.55)';
+      ctx.strokeStyle = '#c2410c';
       ctx.setLineDash([4, 3]);
       ctx.lineWidth = 1.4;
       ctx.stroke();
@@ -160,28 +161,32 @@ export function renderRainCanvas(
     } else if (meta.quality === 'tivra') {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(lx + 4, tileTop + 2, Math.max(4, tileW - 8), 3);
+    } else {
+      ctx.strokeStyle = 'rgba(124, 45, 18, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
     }
 
     const fb = feedbackByNoteId?.get(note.id);
     if (fb) {
       ctx.fillStyle =
         fb.rating === 'hit'
-          ? '#4ade80'
+          ? '#16a34a'
           : fb.rating === 'close'
-            ? '#facc15'
+            ? '#eab308'
             : fb.rating === 'octave'
-              ? '#c084fc'
-              : '#f87171';
+              ? '#9333ea'
+              : '#e11d48';
       ctx.beginPath();
       ctx.arc(lx + tileW - 7, tileTop + 7, 4.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#0c1017';
+      ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
 
     if (note.isOutOfRange && tileH > 14) {
-      ctx.fillStyle = '#ff6b6b';
+      ctx.fillStyle = '#be123c';
       ctx.beginPath();
       ctx.arc(lx + 7, tileTop + 7, 3.5, 0, Math.PI * 2);
       ctx.fill();
@@ -191,18 +196,20 @@ export function renderRainCanvas(
     ctx.restore();
   }
 
+  // Hit line near bottom.
   ctx.save();
-  ctx.strokeStyle = '#e6b86a';
-  ctx.lineWidth = 2.5;
-  ctx.shadowColor = 'rgba(230, 184, 106, 0.65)';
-  ctx.shadowBlur = 10;
+  ctx.strokeStyle = '#ea580c';
+  ctx.lineWidth = 2.8;
+  ctx.shadowColor = 'rgba(234, 88, 12, 0.45)';
+  ctx.shadowBlur = 8;
   ctx.beginPath();
   ctx.moveTo(sidePad, hitLineY);
   ctx.lineTo(sidePad + laneAreaW, hitLineY);
   ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(12, 16, 23, 0.9)';
+  // Warm white-orange lane header strip below hit line.
+  ctx.fillStyle = 'rgba(255, 247, 237, 0.96)';
   ctx.fillRect(0, hitLineY + 2, width, height - hitLineY - 2);
   for (let i = 0; i < lanes.length; i++) {
     const lane = lanes[i];
@@ -214,9 +221,9 @@ export function renderRainCanvas(
       roundRect(ctx, sidePad + i * laneW + 2, hitLineY + 5, laneW - 4, 34, 6);
       ctx.fill();
     }
-    ctx.fillStyle = isHit ? '#0c1017' : lane.isOutOfRange ? '#ff8f8f' : meta.color;
+    ctx.fillStyle = isHit ? meta.textColor : lane.isOutOfRange ? '#be123c' : meta.colorDark;
     const fontSize = lanes.length > 10 ? 11 : lanes.length > 7 ? 12 : 14;
-    ctx.font = `${isHit ? 700 : 600} ${fontSize}px ${devanagari ? '"Noto Sans Devanagari", ' : ''}Inter, system-ui, sans-serif`;
+    ctx.font = `${isHit ? 700 : 700} ${fontSize}px ${devanagari ? '"Noto Sans Devanagari", ' : ''}Inter, system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(formatSwaraPlain(lane.swara, lane.octave, devanagari), cx, hitLineY + 22);

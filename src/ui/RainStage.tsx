@@ -133,7 +133,7 @@ export function RainStage({
       {/* Main falling-note area */}
       <div
         ref={containerRef}
-        className="relative min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-[#263142] bg-[#0a0e15] sm:min-h-[340px]"
+        className="relative min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-[#f1d8c2] bg-white shadow-xs sm:min-h-[340px]"
       >
         {useStaticView ? (
           <StaticNotationView
@@ -156,13 +156,13 @@ export function RainStage({
         <div className="pointer-events-none absolute top-2 right-2 left-2 flex items-center justify-between gap-2">
           <div className="pointer-events-auto flex items-center gap-1.5">
             {practiceActive && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/50 bg-[#0d1f18]/90 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur">
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50/95 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 shadow-xs backdrop-blur">
                 <Mic className="h-3 w-3 animate-pulse" />
                 Mic Live
               </span>
             )}
             {timeline.parsed.outOfRangeCount > 0 && (
-              <span className="rounded-full border border-rose-400/40 bg-[#221216]/90 px-2 py-0.5 text-[10px] font-semibold text-rose-300">
+              <span className="rounded-full border border-rose-300 bg-rose-50/95 px-2 py-0.5 text-[10px] font-semibold text-rose-700 shadow-xs">
                 {timeline.parsed.outOfRangeCount} out of range (.P–P&apos;)
               </span>
             )}
@@ -171,7 +171,7 @@ export function RainStage({
           <button
             type="button"
             onClick={onToggleView}
-            className="pointer-events-auto inline-flex h-8 items-center gap-1 rounded-lg border border-[#2b374b] bg-[#131923]/85 px-2.5 text-[11px] font-medium text-[#cbd3df] backdrop-blur hover:border-[#e6b86a]/50 hover:text-[#f0ede6]"
+            className="pointer-events-auto inline-flex h-8 items-center gap-1 rounded-lg border border-[#efd0b5] bg-white/95 px-2.5 text-[11px] font-semibold text-[#5c402c] shadow-xs backdrop-blur hover:border-[#ea580c] hover:text-[#c2410c]"
             title="Switch between falling rain and static highlighted notation"
           >
             <Eye className="h-3.5 w-3.5" />
@@ -181,20 +181,19 @@ export function RainStage({
 
         {/* Count-in overlay */}
         {countInBeat !== null && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0c1017]/35">
-            <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#e6b86a] bg-[#131923]/95 text-5xl font-bold text-[#e6b86a] shadow-2xl tabular-nums">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/45">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#ea580c] bg-white text-5xl font-bold text-[#ea580c] shadow-xl tabular-nums">
               {countInBeat}
             </div>
           </div>
         )}
 
-        {/* Tap to unlock audio cue (first visit / iOS / Android) */}
         {!audioUnlocked && (
           <div className="pointer-events-none absolute inset-x-3 bottom-14 flex justify-center">
             <button
               type="button"
               onClick={onUnlockAudio}
-              className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-[#e6b86a]/50 bg-[#182130]/95 px-4 text-xs font-semibold text-[#f3cf8e] shadow-xl backdrop-blur hover:bg-[#222f44]"
+              className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-[#ea580c] bg-[#ea580c] px-4 text-xs font-semibold text-white shadow-lg hover:bg-[#c2410c]"
             >
               <Volume2 className="h-4 w-4" />
               Tap to enable sound
@@ -203,12 +202,11 @@ export function RainStage({
         )}
       </div>
 
-      {/* Wait-mode large Next button */}
       {waitMode && waitPaused && (
         <button
           type="button"
           onClick={onAdvanceWait}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#e6b86a] text-sm font-bold text-[#0c1017] shadow-lg transition-transform active:scale-[0.99]"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#ea580c] text-sm font-bold text-white shadow-md transition-transform hover:bg-[#c2410c] active:scale-[0.99]"
         >
           <span>Next Note</span>
           <ArrowRight className="h-4 w-4" />

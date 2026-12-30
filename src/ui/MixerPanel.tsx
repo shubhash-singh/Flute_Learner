@@ -21,8 +21,8 @@ function MixerRow({
         onClick={onToggleMute}
         className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
           muted
-            ? 'border-[#2b374b] bg-[#0c1017] text-[#6b778a]'
-            : 'border-[#e6b86a]/40 bg-[#e6b86a]/15 text-[#e6b86a]'
+            ? 'border-[#e8cbb1] bg-white text-[#a68a74]'
+            : 'border-[#ea580c] bg-[#ffedd5] text-[#c2410c]'
         }`}
         aria-label={muted ? `Unmute ${label}` : `Mute ${label}`}
       >
@@ -30,8 +30,8 @@ function MixerRow({
       </button>
       <div className="flex flex-1 flex-col gap-0.5">
         <div className="flex justify-between text-[11px]">
-          <span className="font-medium text-[#d6dce6]">{label}</span>
-          <span className="font-mono text-[#9aa4b2] tabular-nums">
+          <span className="font-semibold text-[#2b1d12]">{label}</span>
+          <span className="font-mono text-[#84654f] tabular-nums">
             {muted ? 'Muted' : `${Math.round(volume * 100)}%`}
           </span>
         </div>
@@ -58,7 +58,7 @@ export function MixerPanel({
   onUpdatePrefs: (patch: Partial<UserPreferences>) => void;
 }) {
   return (
-    <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-[#263142] bg-[#0f1520] p-3 sm:grid-cols-3">
+    <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-[#f1d8c2] bg-[#fff7ef] p-3 sm:grid-cols-3">
       <MixerRow
         label="Melody (Flute)"
         volume={prefs.melodyVolume}

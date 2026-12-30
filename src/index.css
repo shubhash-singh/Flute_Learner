@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --bg-base: #0c1017;
-  --bg-surface: #131923;
-  --bg-elevated: #1c2432;
-  --border-subtle: #263142;
-  --text-primary: #f0ede6;
-  --text-muted: #9aa4b2;
-  --accent-gold: #e6b86a;
-  --accent-jade: #52b788;
-  --accent-coral: #e07a5f;
+  color-scheme: light;
+  --bg-base: #fffaf5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fff3e8;
+  --bg-tint: #ffedd5;
+  --border-subtle: #f1d8c2;
+  --border-strong: #e4ba96;
+  --text-primary: #2b1d12;
+  --text-secondary: #5c402c;
+  --text-muted: #84654f;
+  --accent-orange: #ea580c;
+  --accent-orange-deep: #c2410c;
+  --accent-saffron: #f97316;
 }
 
 * {
@@ -38,10 +41,9 @@ body,
 }
 
 input[type="range"] {
-  accent-color: var(--accent-gold);
+  accent-color: var(--accent-orange);
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -52,12 +54,12 @@ input[type="range"] {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b374b;
+  background: #e5c3a6;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d4d66;
+  background: #d99b6a;
 }
 
 /* Clean print view for sargam sheets */

@@ -35,26 +35,27 @@ export function drawTileLabel(
   if (!note.swara || note.octave === undefined || tileH < 18) return;
   const meta = getSwaraMeta(note.swara);
   const label = devanagari ? meta.devanagari : meta.baseName;
+  const ink = meta.textColor;
   const fontSize = Math.max(11, Math.min(18, Math.floor(Math.min(tileW * 0.48, tileH * 0.56))));
 
   ctx.save();
   ctx.font = `700 ${fontSize}px ${devanagari ? '"Noto Sans Devanagari", ' : ''}Inter, system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#0c1017';
+  ctx.fillStyle = ink;
   ctx.fillText(label, cx, cy);
 
   if (!devanagari) {
     if (meta.quality === 'komal') {
       const tw = ctx.measureText(label).width;
-      ctx.strokeStyle = '#0c1017';
+      ctx.strokeStyle = ink;
       ctx.lineWidth = Math.max(1.4, fontSize * 0.11);
       ctx.beginPath();
       ctx.moveTo(cx - tw / 2, cy + fontSize * 0.46);
       ctx.lineTo(cx + tw / 2, cy + fontSize * 0.46);
       ctx.stroke();
     } else if (meta.quality === 'tivra') {
-      ctx.strokeStyle = '#0c1017';
+      ctx.strokeStyle = ink;
       ctx.lineWidth = Math.max(1.4, fontSize * 0.11);
       ctx.beginPath();
       ctx.moveTo(cx, cy - fontSize * 0.48);

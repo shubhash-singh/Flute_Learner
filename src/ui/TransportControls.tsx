@@ -61,9 +61,9 @@ export function TransportControls({
   const maxBarIdx = Math.max(0, barCount - 1);
 
   return (
-    <div className="rounded-2xl border border-[#263142] bg-[#131923] p-3">
+    <div className="rounded-2xl border border-[#f1d8c2] bg-white p-3 shadow-xs">
       <div className="flex items-center gap-2.5">
-        <span className="w-11 font-mono text-[11px] text-[#9aa4b2] tabular-nums">
+        <span className="w-11 font-mono text-[11px] font-medium text-[#84654f] tabular-nums">
           b{Math.min(totalBeats, currentBeat + 1).toFixed(0)}
         </span>
         <input
@@ -77,7 +77,7 @@ export function TransportControls({
           aria-label="Seek position"
           disabled={totalBeats <= 0}
         />
-        <span className="w-11 text-right font-mono text-[11px] text-[#9aa4b2] tabular-nums">
+        <span className="w-11 text-right font-mono text-[11px] font-medium text-[#84654f] tabular-nums">
           /{Math.round(totalBeats)}
         </span>
       </div>
@@ -87,7 +87,7 @@ export function TransportControls({
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#2b374b] bg-[#1a2232] text-[#d6dce6] hover:border-[#e6b86a]/50 hover:text-[#f0ede6]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#f1d8c2] bg-[#fff7ef] text-[#5c402c] hover:border-[#ea580c] hover:text-[#c2410c]"
             title="Restart"
             aria-label="Restart"
           >
@@ -96,7 +96,7 @@ export function TransportControls({
           <button
             type="button"
             onClick={() => onStep(-1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#2b374b] bg-[#1a2232] text-[#d6dce6] hover:border-[#e6b86a]/50"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#f1d8c2] bg-[#fff7ef] text-[#5c402c] hover:border-[#ea580c] hover:text-[#c2410c]"
             title="Previous note (Left arrow)"
             aria-label="Step back"
           >
@@ -105,7 +105,7 @@ export function TransportControls({
           <button
             type="button"
             onClick={onPlayPause}
-            className="inline-flex h-12 min-w-[84px] items-center justify-center gap-1.5 rounded-xl bg-[#e6b86a] px-4 text-sm font-bold text-[#0c1017] shadow-md transition-transform hover:bg-[#f0c87d] active:scale-[0.98]"
+            className="inline-flex h-12 min-w-[88px] items-center justify-center gap-1.5 rounded-xl bg-[#ea580c] px-4 text-sm font-bold text-white shadow-sm transition-transform hover:bg-[#c2410c] active:scale-[0.98]"
             aria-label={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
           >
             {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
@@ -114,7 +114,7 @@ export function TransportControls({
           <button
             type="button"
             onClick={() => onStep(1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#2b374b] bg-[#1a2232] text-[#d6dce6] hover:border-[#e6b86a]/50"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#f1d8c2] bg-[#fff7ef] text-[#5c402c] hover:border-[#ea580c] hover:text-[#c2410c]"
             title="Next note (Right arrow)"
             aria-label="Step forward"
           >
@@ -122,8 +122,8 @@ export function TransportControls({
           </button>
         </div>
 
-        <div className="flex min-w-[165px] flex-1 items-center gap-2 rounded-xl border border-[#263142] bg-[#0f1520] px-2.5 py-1.5 sm:max-w-[240px]">
-          <span className="text-[11px] font-semibold text-[#9aa4b2]">BPM</span>
+        <div className="flex min-w-[165px] flex-1 items-center gap-2 rounded-xl border border-[#f1d8c2] bg-[#fff7ef] px-2.5 py-1.5 sm:max-w-[240px]">
+          <span className="text-[11px] font-semibold text-[#84654f]">BPM</span>
           <input
             type="range"
             min={30}
@@ -143,7 +143,7 @@ export function TransportControls({
               const val = Number(e.target.value);
               if (Number.isFinite(val)) onChangeBpm(val);
             }}
-            className="w-12 rounded-md border border-[#2b374b] bg-[#131923] px-1 py-0.5 text-center font-mono text-xs font-bold text-[#e6b86a] tabular-nums focus:border-[#e6b86a] focus:outline-none"
+            className="w-12 rounded-md border border-[#efc8a6] bg-white px-1 py-0.5 text-center font-mono text-xs font-bold text-[#c2410c] tabular-nums focus:border-[#ea580c] focus:outline-none"
             aria-label="Tempo BPM value"
           />
         </div>
@@ -155,8 +155,8 @@ export function TransportControls({
           onClick={onToggleCountIn}
           className={`inline-flex h-9 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
             prefs.countIn
-              ? 'border-[#e6b86a]/50 bg-[#e6b86a]/15 text-[#f3cf8e]'
-              : 'border-[#263142] bg-[#0f1520] text-[#9aa4b2] hover:text-[#f0ede6]'
+              ? 'border-[#ea580c] bg-[#ffedd5] text-[#9a3412]'
+              : 'border-[#f1d8c2] bg-[#fffaf5] text-[#6b4d38] hover:border-[#e4ba96] hover:text-[#2b1d12]'
           }`}
         >
           <Timer className="h-3.5 w-3.5" />
@@ -168,8 +168,8 @@ export function TransportControls({
           onClick={onToggleWait}
           className={`inline-flex h-9 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
             waitMode
-              ? 'border-sky-400/50 bg-sky-400/15 text-sky-300'
-              : 'border-[#263142] bg-[#0f1520] text-[#9aa4b2] hover:text-[#f0ede6]'
+              ? 'border-[#ea580c] bg-[#ea580c] text-white'
+              : 'border-[#f1d8c2] bg-[#fffaf5] text-[#6b4d38] hover:border-[#e4ba96] hover:text-[#2b1d12]'
           }`}
         >
           <Hand className="h-3.5 w-3.5" />
@@ -188,35 +188,35 @@ export function TransportControls({
             }
             className={`inline-flex h-9 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
               loopRange.enabled
-                ? 'border-[#e6b86a]/50 bg-[#e6b86a]/15 text-[#f3cf8e]'
-                : 'border-[#263142] bg-[#0f1520] text-[#9aa4b2] hover:text-[#f0ede6]'
+                ? 'border-[#ea580c] bg-[#ffedd5] text-[#9a3412]'
+                : 'border-[#f1d8c2] bg-[#fffaf5] text-[#6b4d38] hover:border-[#e4ba96] hover:text-[#2b1d12]'
             }`}
           >
             <Repeat className="h-3.5 w-3.5" />
             Loop
           </button>
           {loopRange.enabled && barCount > 0 && (
-            <div className="flex items-center gap-1 rounded-lg border border-[#e6b86a]/30 bg-[#0f1520] px-1.5 py-1 text-[11px] tabular-nums">
-              <span className="text-[#9aa4b2]">Bar</span>
+            <div className="flex items-center gap-1 rounded-lg border border-[#fdba74] bg-[#fff7ed] px-1.5 py-1 text-[11px] tabular-nums">
+              <span className="text-[#84654f]">Bar</span>
               <select
                 value={Math.min(maxBarIdx, loopRange.startBar)}
                 onChange={(e) => onChangeLoop({ ...loopRange, startBar: Number(e.target.value) })}
-                className="bg-transparent font-bold text-[#e6b86a] focus:outline-none"
+                className="bg-transparent font-bold text-[#c2410c] focus:outline-none"
                 aria-label="Loop start bar"
               >
                 {Array.from({ length: barCount }, (_, i) => (
-                  <option key={i} value={i} className="bg-[#131923] text-[#f0ede6]">{i + 1}</option>
+                  <option key={i} value={i} className="bg-white text-[#2b1d12]">{i + 1}</option>
                 ))}
               </select>
-              <span className="text-[#6b778a]">–</span>
+              <span className="text-[#b8977e]">–</span>
               <select
                 value={Math.min(maxBarIdx, loopRange.endBar)}
                 onChange={(e) => onChangeLoop({ ...loopRange, endBar: Number(e.target.value) })}
-                className="bg-transparent font-bold text-[#e6b86a] focus:outline-none"
+                className="bg-transparent font-bold text-[#c2410c] focus:outline-none"
                 aria-label="Loop end bar"
               >
                 {Array.from({ length: barCount }, (_, i) => (
-                  <option key={i} value={i} className="bg-[#131923] text-[#f0ede6]">{i + 1}</option>
+                  <option key={i} value={i} className="bg-white text-[#2b1d12]">{i + 1}</option>
                 ))}
               </select>
             </div>
@@ -228,8 +228,8 @@ export function TransportControls({
           onClick={() => setMixerOpen((v) => !v)}
           className={`inline-flex h-9 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
             mixerOpen
-              ? 'border-[#e6b86a]/50 bg-[#e6b86a]/15 text-[#f3cf8e]'
-              : 'border-[#263142] bg-[#0f1520] text-[#9aa4b2] hover:text-[#f0ede6]'
+              ? 'border-[#ea580c] bg-[#ffedd5] text-[#9a3412]'
+              : 'border-[#f1d8c2] bg-[#fffaf5] text-[#6b4d38] hover:border-[#e4ba96] hover:text-[#2b1d12]'
           }`}
         >
           <Sliders className="h-3.5 w-3.5" />
@@ -241,8 +241,8 @@ export function TransportControls({
           onClick={onTogglePractice}
           className={`ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
             practiceOpen
-              ? 'border-emerald-400/60 bg-emerald-500/18 text-emerald-300'
-              : 'border-[#263142] bg-[#0f1520] text-[#9aa4b2] hover:border-emerald-400/40 hover:text-emerald-200'
+              ? 'border-[#c2410c] bg-[#c2410c] text-white'
+              : 'border-[#fdba74] bg-[#fff7ed] text-[#9a3412] hover:bg-[#ffedd5]'
           }`}
         >
           <Mic className="h-3.5 w-3.5" />

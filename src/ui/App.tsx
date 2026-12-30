@@ -162,7 +162,7 @@ export function App() {
     (lib.prefs.staticViewOverride === 'auto' && prefersReducedMotion);
 
   return (
-    <div className="flex min-h-full flex-col bg-[#0c1017] text-[#f0ede6]">
+    <div className="flex min-h-full flex-col bg-[#fffaf5] text-[#2b1d12]">
       <HeaderBar
         activeTab={activeTab}
         onSelectTab={setActiveTab}

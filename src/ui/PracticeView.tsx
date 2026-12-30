@@ -52,10 +52,10 @@ export function PracticeView({
     <div className="flex flex-1 flex-col gap-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="min-w-0">
-          <h1 className="truncate text-sm font-bold text-[#f0ede6] sm:text-base">
+          <h1 className="truncate text-sm font-bold text-[#2b1d12] sm:text-base">
             {currentPiece.title}
           </h1>
-          <p className="text-[11px] text-[#9aa4b2]">
+          <p className="text-[11px] text-[#84654f]">
             {currentPiece.raag} · {currentPiece.beatsPerBar} beats/bar ·{' '}
             {timeline.parsed.notes.length} notes · {timeline.lanes.length} lanes
           </p>
@@ -64,7 +64,7 @@ export function PracticeView({
           <button
             type="button"
             onClick={onFixErrors}
-            className="rounded-lg border border-rose-400/40 bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-200"
+            className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700"
           >
             {timeline.parsed.errors.length} notation error(s) — Fix
           </button>

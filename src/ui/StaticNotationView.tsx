@@ -21,7 +21,7 @@ export function StaticNotationView({
 }: StaticNotationViewProps) {
   if (parsed.events.length === 0) {
     return (
-      <div className="flex h-full min-h-[240px] items-center justify-center rounded-2xl border border-[#263142] bg-[#0f1520] p-6 text-center text-sm text-[#9aa4b2]">
+      <div className="flex h-full min-h-[240px] items-center justify-center rounded-2xl border border-[#f1d8c2] bg-[#fffaf5] p-6 text-center text-sm text-[#84654f]">
         No notes in this piece yet. Pick one from the Library or write notation in Edit.
       </div>
     );
@@ -37,7 +37,7 @@ export function StaticNotationView({
 
   return (
     <div
-      className="h-full overflow-y-auto rounded-2xl border border-[#263142] bg-[#0f1520] p-3"
+      className="h-full overflow-y-auto rounded-2xl border border-[#f1d8c2] bg-[#fffaf5] p-3"
       role="region"
       aria-label="Static highlighted notation view"
     >
@@ -53,13 +53,13 @@ export function StaticNotationView({
               key={barIdx}
               className={`rounded-xl border p-2.5 ${
                 inLoop
-                  ? 'border-[#e6b86a]/45 bg-[#e6b86a]/6'
-                  : 'border-[#232e40] bg-[#131923]'
+                  ? 'border-[#ea580c] bg-[#ffedd5]/65'
+                  : 'border-[#f1d8c2] bg-white'
               }`}
             >
-              <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold tracking-wider text-[#7e8a9c] uppercase">
+              <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold tracking-wider text-[#84654f] uppercase">
                 <span>Bar {barIdx + 1}</span>
-                {inLoop && <span className="text-[#e6b86a]">Loop</span>}
+                {inLoop && <span className="text-[#c2410c]">Loop</span>}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {events.map((ev) => {
@@ -76,8 +76,8 @@ export function StaticNotationView({
                         onClick={() => onSeekBeat(ev.startBeat)}
                         className={`flex h-11 min-w-[36px] items-center justify-center rounded-lg border px-2 font-mono text-sm ${
                           isActive
-                            ? 'border-[#e6b86a] bg-[#e6b86a]/20 text-[#f0ede6]'
-                            : 'border-[#263142] bg-[#0c1017] text-[#6b778a]'
+                            ? 'border-[#ea580c] bg-[#ffedd5] text-[#9a3412]'
+                            : 'border-[#f1d8c2] bg-[#fffaf5] text-[#a68a74]'
                         }`}
                       >
                         _
@@ -89,13 +89,13 @@ export function StaticNotationView({
                   const holds = ev.durationBeats > 1.05 ? Math.round(ev.durationBeats - 1) : 0;
                   const fbRing =
                     fb?.rating === 'hit'
-                      ? 'ring-2 ring-emerald-400'
+                      ? 'ring-2 ring-emerald-500'
                       : fb?.rating === 'close'
-                        ? 'ring-2 ring-amber-400'
+                        ? 'ring-2 ring-amber-500'
                         : fb?.rating === 'octave'
-                          ? 'ring-2 ring-purple-400'
+                          ? 'ring-2 ring-purple-500'
                           : fb?.rating === 'missed'
-                            ? 'ring-2 ring-rose-400'
+                            ? 'ring-2 ring-rose-500'
                             : '';
 
                   return (
@@ -105,12 +105,12 @@ export function StaticNotationView({
                       onClick={() => onSeekBeat(ev.startBeat)}
                       className={`flex h-11 min-w-[40px] items-center justify-center gap-1 rounded-lg border px-2.5 transition-transform ${
                         isActive
-                          ? 'scale-[1.05] border-white text-[#0c1017] shadow-lg'
+                          ? 'scale-[1.05] border-[#7c2d12] shadow-md'
                           : ev.isOutOfRange
-                            ? 'border-dashed border-rose-400 bg-rose-500/10 text-rose-200'
-                            : 'border-[#2a364a] bg-[#1a2232] text-[#f0ede6]'
+                            ? 'border-dashed border-rose-500 bg-rose-50 text-rose-700'
+                            : 'border-[#f1d8c2] bg-[#fff5ec] text-[#2b1d12] hover:border-[#ea580c]'
                       } ${fbRing}`}
-                      style={isActive ? { backgroundColor: meta.color } : undefined}
+                      style={isActive ? { backgroundColor: meta.color, color: meta.textColor } : undefined}
                       title={`Beat ${(ev.startBeat + 1).toFixed(ev.durationBeats < 1 ? 1 : 0)} · ${ev.durationBeats.toFixed(ev.durationBeats % 1 === 0 ? 0 : 2)} beat(s)`}
                     >
                       <SwaraLabel
@@ -120,7 +120,7 @@ export function StaticNotationView({
                         size="md"
                       />
                       {holds > 0 && (
-                        <span className="font-mono text-xs opacity-70">
+                        <span className="font-mono text-xs opacity-75">
                           {'-'.repeat(Math.min(3, holds))}
                         </span>
                       )}

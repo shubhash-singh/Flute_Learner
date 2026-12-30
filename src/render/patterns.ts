@@ -2,7 +2,7 @@ import type { SwaraQuality } from '../music/types';
 
 /**
  * Cached offscreen CanvasPatterns so komal/tivra tiles differ by texture
- * (not just colour) with zero per-frame allocations.
+ * (not just shade of orange) with zero per-frame allocations.
  */
 export class PatternCache {
   private cache = new Map<string, CanvasPattern | null>();
@@ -24,8 +24,8 @@ export class PatternCache {
     if (!octx) return null;
 
     if (quality === 'komal') {
-      // Diagonal hatch stripes for komal (flat) swaras.
-      octx.strokeStyle = 'rgba(12, 16, 23, 0.34)';
+      // Crisp white diagonal hatch stripes for komal (flat) swaras.
+      octx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
       octx.lineWidth = 2.2;
       octx.beginPath();
       octx.moveTo(-2, size + 2);
@@ -36,8 +36,8 @@ export class PatternCache {
       octx.lineTo(size + 2, size - 2);
       octx.stroke();
     } else if (quality === 'tivra') {
-      // Crisp diamond/dot pattern for tivra Ma.
-      octx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+      // Warm white diamond/dot pattern for tivra Ma.
+      octx.fillStyle = 'rgba(255, 255, 255, 0.36)';
       octx.beginPath();
       octx.moveTo(size / 2, 1.5);
       octx.lineTo(size / 2 + 2.2, 4);
