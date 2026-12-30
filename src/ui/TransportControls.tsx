@@ -122,8 +122,8 @@ export function TransportControls({
           </button>
         </div>
 
-        <div className="flex min-w-[165px] flex-1 items-center gap-2 rounded-xl border border-[#f1d8c2] bg-[#fff7ef] px-2.5 py-1.5 sm:max-w-[240px]">
-          <span className="text-[11px] font-semibold text-[#84654f]">BPM</span>
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[#f1d8c2] bg-[#fff7ef] px-2.5 py-1.5 sm:max-w-[280px]">
+          <span className="shrink-0 text-[11px] font-semibold text-[#84654f]">BPM</span>
           <input
             type="range"
             min={30}
@@ -131,7 +131,7 @@ export function TransportControls({
             step={1}
             value={bpm}
             onChange={(e) => onChangeBpm(Number(e.target.value))}
-            className="h-6 flex-1 cursor-pointer"
+            className="h-6 min-w-0 flex-1 cursor-pointer"
             aria-label="Tempo BPM"
           />
           <input
@@ -143,7 +143,7 @@ export function TransportControls({
               const val = Number(e.target.value);
               if (Number.isFinite(val)) onChangeBpm(val);
             }}
-            className="w-12 rounded-md border border-[#efc8a6] bg-white px-1 py-0.5 text-center font-mono text-xs font-bold text-[#c2410c] tabular-nums focus:border-[#ea580c] focus:outline-none"
+            className="w-14 shrink-0 rounded-md border border-[#efc8a6] bg-white px-1 py-0.5 text-center font-mono text-xs font-bold text-[#c2410c] tabular-nums focus:border-[#ea580c] focus:outline-none"
             aria-label="Tempo BPM value"
           />
         </div>
