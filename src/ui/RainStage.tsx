@@ -92,13 +92,21 @@ export function RainStage({
 
     let rafId = 0;
     let lastEmit = 0;
+    let visualBeat = scheduler.getCurrentBeat();
     const draw = (nowMs: number) => {
-      const liveBeat = scheduler.getCurrentBeat();
+      const snap = scheduler.getSnapshot();
+      const targetBeat = scheduler.getCurrentBeat();
+      if (snap.isPlaying && !snap.waitPaused) {
+        visualBeat = targetBeat;
+      } else {
+        const diff = targetBeat - visualBeat;
+        visualBeat = Math.abs(diff) < 0.002 ? targetBeat : visualBeat + diff * 0.28;
+      }
       const { timeline: tl, devanagari: dev, loopRange: lr, feedbackByNoteId: fb, onBeatTick: cb } =
         latestRef.current;
       renderRainCanvas(ctx, {
         timeline: tl,
-        beat: liveBeat,
+        beat: visualBeat,
         devanagari: dev,
         loopRange: lr,
         feedbackByNoteId: fb,
@@ -106,7 +114,7 @@ export function RainStage({
         height: size.h,
       });
       if (nowMs - lastEmit > 60) {
-        cb(liveBeat);
+        cb(targetBeat);
         lastEmit = nowMs;
       }
       rafId = window.requestAnimationFrame(draw);

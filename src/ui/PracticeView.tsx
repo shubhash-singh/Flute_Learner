@@ -6,6 +6,7 @@ import type {
   TimelineData,
   UserPreferences,
 } from '../music/types';
+import { FullSargamCard } from './FullSargamCard';
 import { PracticeMicPanel } from './PracticeMicPanel';
 import { RainStage } from './RainStage';
 import { TransportControls } from './TransportControls';
@@ -91,6 +92,14 @@ export function PracticeView({
         }
         onSeekBeat={playback.seek}
         onBeatTick={playback.setDisplayBeat}
+      />
+
+      <FullSargamCard
+        parsed={timeline.parsed}
+        currentBeat={playback.currentBeat}
+        devanagari={prefs.devanagari}
+        loopRange={playback.loopRange}
+        onSeekBeat={playback.seek}
       />
 
       {practiceOpen && (

@@ -2,7 +2,14 @@ import { formatSwaraPlain, getSwaraMeta } from '../music/swaras';
 import { getLoopBeatBounds, getVisibleNotes } from '../music/timeline';
 import type { LoopRange, TileFeedback, TimelineData } from '../music/types';
 import { PatternCache } from './patterns';
-import { drawTileLabel, roundRect } from './rainHelpers';
+import {
+  drawActiveLaneBeam,
+  drawHitRipple,
+  drawMelodyGuide,
+  drawTileGloss,
+  drawTileLabel,
+  roundRect,
+} from './rainHelpers';
 
 export interface RainRenderOptions {
   timeline: TimelineData;
@@ -24,7 +31,6 @@ export function renderRainCanvas(
   if (width <= 0 || height <= 0) return;
 
   ctx.clearRect(0, 0, width, height);
-  // Warm white-to-soft-apricot vertical canvas backdrop.
   const bg = ctx.createLinearGradient(0, 0, 0, height);
   bg.addColorStop(0, '#ffffff');
   bg.addColorStop(0.75, '#fff7ef');
@@ -112,6 +118,28 @@ export function renderRainCanvas(
   const hGap = Math.max(2, Math.min(6, laneW * 0.1));
   const vSeam = 3;
 
+  // Draw active lane vertical glow beams behind the tiles.
+  for (const note of visible) {
+    if (!note.swara || !note.swaraId) continue;
+    const isActive =
+      note.startBeat <= beat + 0.02 && note.startBeat + note.durationBeats > beat - 0.02;
+    if (!isActive) continue;
+    activeSwaraIds.add(note.swaraId);
+    const laneIdx = timeline.laneBySwaraId.get(note.swaraId);
+    if (laneIdx !== undefined) {
+      drawActiveLaneBeam(
+        ctx,
+        sidePad + laneIdx * laneW,
+        laneW,
+        hitLineY,
+        getSwaraMeta(note.swara).color
+      );
+    }
+  }
+
+  // Subtle melodic contour line connecting upcoming notes.
+  drawMelodyGuide(ctx, visible, timeline.laneBySwaraId, sidePad, laneW, hitLineY, beat, beatPx);
+
   for (const note of visible) {
     if (!note.swara || !note.swaraId) continue;
     const laneIdx = timeline.laneBySwaraId.get(note.swaraId);
@@ -125,12 +153,12 @@ export function renderRainCanvas(
     const tileH = Math.max(8, tileBot - tileTop);
     const isActive =
       note.startBeat <= beat + 0.02 && note.startBeat + note.durationBeats > beat - 0.02;
-    if (isActive) activeSwaraIds.add(note.swaraId);
+    const isPast = note.startBeat + note.durationBeats < beat;
 
     ctx.save();
     roundRect(ctx, lx, tileTop, tileW, tileH, Math.min(8, tileW * 0.22));
     ctx.fillStyle = meta.color;
-    ctx.globalAlpha = note.startBeat + note.durationBeats < beat ? 0.36 : isActive ? 1.0 : 0.94;
+    ctx.globalAlpha = isPast ? 0.26 : isActive ? 1.0 : 0.94;
     ctx.fill();
 
     const pat = patternCache.getPattern(ctx, meta.quality, meta.color);
@@ -138,6 +166,8 @@ export function renderRainCanvas(
       ctx.fillStyle = pat;
       ctx.fill();
     }
+
+    if (!isPast) drawTileGloss(ctx, lx, tileTop, tileW, tileH);
 
     if (isActive) {
       ctx.shadowColor = 'rgba(234, 88, 12, 0.55)';
@@ -194,21 +224,29 @@ export function renderRainCanvas(
 
     drawTileLabel(ctx, note, lx + tileW / 2, tileTop + tileH / 2, tileW, tileH, devanagari);
     ctx.restore();
+
+    // Expanding ripple on the hit line when a note lands.
+    const ageBeats = beat - note.startBeat;
+    if (ageBeats >= 0 && ageBeats <= 0.42) {
+      drawHitRipple(ctx, lx + tileW / 2, hitLineY, laneW, ageBeats, meta.color);
+    }
   }
 
-  // Hit line near bottom.
+  // Hit line with gentle beat pulse.
+  const beatPhase = beat >= 0 ? beat - Math.floor(beat) : 1;
+  const beatPulse = beatPhase < 0.2 ? 1 - beatPhase / 0.2 : 0;
   ctx.save();
   ctx.strokeStyle = '#ea580c';
-  ctx.lineWidth = 2.8;
-  ctx.shadowColor = 'rgba(234, 88, 12, 0.45)';
-  ctx.shadowBlur = 8;
+  ctx.lineWidth = 2.6 + beatPulse * 1.4;
+  ctx.shadowColor = `rgba(234, 88, 12, ${0.35 + beatPulse * 0.35})`;
+  ctx.shadowBlur = 8 + beatPulse * 8;
   ctx.beginPath();
   ctx.moveTo(sidePad, hitLineY);
   ctx.lineTo(sidePad + laneAreaW, hitLineY);
   ctx.stroke();
   ctx.restore();
 
-  // Warm white-orange lane header strip below hit line.
+  // Bottom lane strip.
   ctx.fillStyle = 'rgba(255, 247, 237, 0.96)';
   ctx.fillRect(0, hitLineY + 2, width, height - hitLineY - 2);
   for (let i = 0; i < lanes.length; i++) {
@@ -223,7 +261,7 @@ export function renderRainCanvas(
     }
     ctx.fillStyle = isHit ? meta.textColor : lane.isOutOfRange ? '#be123c' : meta.colorDark;
     const fontSize = lanes.length > 10 ? 11 : lanes.length > 7 ? 12 : 14;
-    ctx.font = `${isHit ? 700 : 700} ${fontSize}px ${devanagari ? '"Noto Sans Devanagari", ' : ''}Inter, system-ui, sans-serif`;
+    ctx.font = `700 ${fontSize}px ${devanagari ? '"Noto Sans Devanagari", ' : ''}Inter, system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(formatSwaraPlain(lane.swara, lane.octave, devanagari), cx, hitLineY + 22);

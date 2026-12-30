@@ -175,9 +175,12 @@ describe('notation parser', () => {
 });
 
 describe('timeline', () => {
-  it('sorts lanes from lowest to highest semitone offset', () => {
+  it('sorts lanes in bansuri ma-ga-re-sa-ni-dha-pa order', () => {
     const tl = buildTimeline("P' S .P m G");
-    expect(tl.lanes.map((l) => l.swaraId)).toEqual(['.P', 'S', 'G', 'm', "P'"]);
+    expect(tl.lanes.map((l) => l.swaraId)).toEqual(['m', 'G', 'S', "P'", '.P']);
+
+    const full = buildTimeline('S R G m P D N');
+    expect(full.lanes.map((l) => l.swaraId)).toEqual(['m', 'G', 'R', 'S', 'N', 'D', 'P']);
   });
 
   it('finds active/current/next notes, step targets, and loop bounds', () => {

@@ -1,6 +1,25 @@
 import { parseNotation } from './parser';
 import { isPlayableOffset } from './swaras';
-import type { LaneDef, LoopRange, NoteEvent, ParsedPiece, TimelineData } from './types';
+import type { LaneDef, LoopRange, NoteEvent, ParsedPiece, SwaraSymbol, TimelineData } from './types';
+
+/**
+ * Bansuri-natural lane order (from 0 holes closed to 6 holes closed):
+ * Ma -> Ga -> Re -> Sa -> Ni -> Dha -> Pa
+ */
+const BANSURI_LANE_ORDER: readonly SwaraSymbol[] = [
+  'M',
+  'm',
+  'G',
+  'g',
+  'R',
+  'r',
+  'S',
+  'N',
+  'n',
+  'D',
+  'd',
+  'P',
+];
 
 export function buildLanes(parsed: ParsedPiece): LaneDef[] {
   const unique = new Map<string, LaneDef>();
@@ -20,9 +39,12 @@ export function buildLanes(parsed: ParsedPiece): LaneDef[] {
     }
   }
 
-  const sorted = Array.from(unique.values()).sort(
-    (a, b) => a.semitoneOffset - b.semitoneOffset
-  );
+  const sorted = Array.from(unique.values()).sort((a, b) => {
+    const rankA = BANSURI_LANE_ORDER.indexOf(a.swara);
+    const rankB = BANSURI_LANE_ORDER.indexOf(b.swara);
+    if (rankA !== rankB) return rankA - rankB;
+    return b.octave - a.octave;
+  });
   sorted.forEach((lane, idx) => {
     lane.laneIndex = idx;
   });
